@@ -1,0 +1,52 @@
+name: Repository Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check Python syntax
+        run: |
+          python - <<'EOF'
+          import pathlib
+          import py_compile
+
+          py_files = sorted(pathlib.Path(".").rglob("*.py"))
+          for path in py_files:
+              print(f"Checking {path}")
+              py_compile.compile(str(path), doraise=True)
+          print(f"Validated {len(py_files)} Python files.")
+          EOF
+
+      - name: Check OpenQASM headers
+        run: |
+          python - <<'EOF'
+          import pathlib
+          import sys
+
+          qasm_files = sorted(pathlib.Path(".").rglob("*.qasm"))
+          errors = []
+          for path in qasm_files:
+              first_line = path.read_text(encoding="utf-8", errors="ignore").lstrip().splitlines()[0] if path.read_text(encoding="utf-8", errors="ignore").strip() else ""
+              print(f"Checking {path}: {first_line}")
+              if not first_line.startswith("OPENQASM"):
+                  errors.append(str(path))
+          if errors:
+              print("Missing OPENQASM header in:", errors)
+              sys.exit(1)
+          print(f"Validated {len(qasm_files)} OpenQASM files.")
+          EOF
