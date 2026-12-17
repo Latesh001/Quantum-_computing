@@ -15,7 +15,7 @@ A structured, day-by-day repository documenting hands-on notes, mathematical fou
 - [Overview](#overview)
 - [Tech Stack](#tech-stack)
 - [Repository Structure](#repository-structure)
-- [Daily Modules (Day 1 – Day 8)](#daily-modules-day-1--day-8)
+- [Daily Modules (Day 1 – Day 10)](#daily-modules-day-1--day-10)
 - [Getting Started](#getting-started)
 - [Contributing](#contributing)
 - [License](#license)
@@ -24,7 +24,7 @@ A structured, day-by-day repository documenting hands-on notes, mathematical fou
 
 ## Overview
 
-This repository captures progressive coursework and practical experiments in quantum computing, moving from core architecture and linear algebra to quantum physics simulations, single- and multi-qubit gate operations, GHZ entanglement, Grover's search algorithm, and multi-qubit counting/controlled-SWAP circuits.
+This repository captures progressive coursework and practical experiments in quantum computing, moving from core architecture and linear algebra to quantum physics simulations, single- and multi-qubit gate operations, GHZ entanglement, Grover's search algorithm, multi-qubit counting/controlled-SWAP circuits, QAOA, and the Weighted Max-Cut problem.
 
 ---
 
@@ -33,7 +33,7 @@ This repository captures progressive coursework and practical experiments in qua
 - **Languages:** Python 3, OpenQASM 3.0
 - **Libraries:** `numpy`, `matplotlib`, `qiskit`
 - **Platform:** IBM Quantum Composer & Cloud Platform
-- **Materials:** Lecture slides (`.pptx`), study modules (`.pdf`), circuit diagrams (`.png`, `.jpeg`)
+- **Materials:** Lecture slides (`.pptx`), study guides/workbooks (`.pdf`, `.docx`), circuit diagrams (`.png`, `.jpeg`)
 
 ---
 
@@ -56,17 +56,19 @@ Quantum-_computing/
 ├── Day 6/          # 3-qubit circuits, GHZ states, phase shifts & disentanglement
 ├── Day 7/          # Grover's search algorithm diagrams
 ├── Day 8/          # Quantum counting / controlled-SWAP circuit & output
+├── Day 9/          # QAOA study guide & working diagram
+├── Day10/          # Weighted Max-Cut workbook & problem diagram
 ├── CONTRIBUTING.md
 ├── LICENSE
 ├── README.md
 └── requirements.txt
 ```
 
-> **Note:** Existing module folder names (such as `Day2` and `Day 1`–`Day 8`) are preserved as originally committed.
+> **Note:** Existing module folder names (such as `Day2`, `Day10`, and `Day 1`–`Day 9`) are preserved as originally committed.
 
 ---
 
-## Daily Modules (Day 1 – Day 8)
+## Daily Modules (Day 1 – Day 10)
 
 ### Day 1 — Introduction to Quantum Computing
 - **Slides:** [`Module1_Introduction_to_Quantum_Computing.pptx`](./Day%201/Module1_Introduction_to_Quantum_Computing.pptx)
@@ -122,6 +124,14 @@ Quantum-_computing/
 ### Day 8 — Counting & Controlled-SWAP Circuit
 - **OpenQASM 3.0:** [`composer-2026-12-14_19-54.qasm`](./Day%208/composer-2026-12-14_19-54.qasm) — Uses a `count[1]` qubit and `work[4]` register with Hadamards, `reset`, intermediate `measure`, and `ctrl @ swap` (Fredkin) gates.
 - **Output:** [`Screenshot (124).png`](./Day%208/Screenshot%20(124).png)
+
+### Day 9 — Quantum Approximate Optimization Algorithm (QAOA)
+- **Study Guide:** [`QAOA_Study_Guide.docx`](./Day%209/QAOA_Study_Guide.docx)
+- **Diagram:** [`working.jpeg`](./Day%209/QAOA%20algorithm/working.jpeg)
+
+### Day 10 (`Day10/`) — Weighted Max-Cut Problem
+- **Workbook:** [`Weighted_Max_Cut_Workbook.docx`](./Day10/Weighted_Max_Cut_Workbook.docx)
+- **Diagram:** [`problem.jpeg`](./Day10/Max%20cut%20problem/problem.jpeg)
 
 ---
 
